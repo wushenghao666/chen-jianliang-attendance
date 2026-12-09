@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>考勤打卡</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="phone-shell" id="app">
+    <section class="page page--active" id="checkinPage" aria-label="打卡">
+      <div class="map-shot" aria-label="南京南昌路支行地图"></div>
+
+      <div class="date-strip">
+        <span class="calendar-mark" aria-hidden="true"></span>
+        <span id="currentDate">2026-12-09 星期三</span>
+      </div>
+
+      <div class="status-grid">
+        <div class="status-item">
+          <div class="status-title">
+            <span class="status-dot status-dot--ok" id="workStartDot">✓</span>
+            <span id="workStartStatus">已打卡</span>
+          </div>
+          <div class="status-time" id="workStartTime">07:55:00</div>
+        </div>
+        <div class="status-item">
+          <div class="status-title">
+            <span class="status-dot status-dot--ok" id="workEndDot">✓</span>
+            <span id="workEndStatus">已打卡</span>
+          </div>
+          <div class="status-time" id="workEndTime">17:45:00</div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <p><span aria-hidden="true">•</span>系统将对虚拟定位、共用手机打卡等异常情况进行记录</p>
+        <p><span aria-hidden="true">•</span>请在办公场地内打卡</p>
+      </div>
+
+      <div class="clock" id="liveClock">10:10:11</div>
+
+      <button class="punch-button" id="punchButton" type="button">
+        <span class="punch-button__title">今日打卡已完成</span>
+        <span class="punch-button__sub">南京-南昌路支行</span>
+      </button>
+
+      <div class="location-line">
+        <span class="pin" aria-hidden="true"></span>
+        <span>考勤点：南京-南昌路支行</span>
+      </div>
+    </section>
+
+    <section class="page stats-page" id="statsPage" aria-label="统计">
+      <header class="month-header">
+        <button class="month-arrow" id="prevMonth" type="button" aria-label="上个月">‹</button>
+        <button class="month-label" id="monthLabel" type="button">2026年12月</button>
+        <button class="month-arrow" id="nextMonth" type="button" aria-label="下个月">›</button>
+      </header>
+
+      <div class="stats-heading">
+        <h1>打卡统计</h1>
+        <p id="statsRange">统计范围 [12/01~12/31]</p>
+      </div>
+
+      <div class="stats-list" id="statsList"></div>
+    </section>
+
+    <section class="page settings-page" id="settingsPage" aria-label="我的">
+      <header class="simple-header"><h1>我的</h1></header>
+
+      <form id="settingsForm">
+        <section class="settings-section">
+          <h2>打卡状态</h2>
+          <div class="form-row">
+            <label for="startStatus">上班状态</label>
+            <select id="startStatus">
+              <option value="done">已打卡</option>
+              <option value="pending">未打卡</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="startTime">上班时间</label>
+            <input id="startTime" type="time" step="1">
+          </div>
+          <div class="form-row">
+            <label for="endStatus">下班状态</label>
+            <select id="endStatus">
+              <option value="done">已打卡</option>
+              <option value="pending">未打卡</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="endTime">下班时间</label>
+            <input id="endTime" type="time" step="1">
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2>水印信息</h2>
+          <div class="form-row">
+            <label for="watermarkName">姓名</label>
+            <input id="watermarkName" type="text" maxlength="20">
+          </div>
+          <div class="form-row">
+            <label for="watermarkId">工号</label>
+            <input id="watermarkId" type="text" maxlength="20" inputmode="numeric">
+          </div>
+          <div class="form-row form-row--stack">
+            <label for="watermarkTime">水印时间</label>
+            <div class="time-control">
+              <input id="watermarkTime" type="datetime-local" step="1">
+              <button id="useCurrentTime" type="button">当前</button>
+            </div>
+          </div>
+        </section>
+
+        <button class="save-button" type="submit">保存设置</button>
+        <p class="save-message" id="saveMessage" role="status"></p>
+      </form>
+    </section>
+
+    <div class="watermark-layer" id="watermarkLayer" aria-hidden="true"></div>
+
+    <nav class="bottom-nav" aria-label="底部导航">
+      <button class="nav-item nav-item--active" type="button" data-page="checkinPage">
+        <span class="nav-icon nav-icon--pin" aria-hidden="true"></span>
+        <span>打卡</span>
+      </button>
+      <button class="nav-item" type="button" data-page="statsPage">
+        <span class="nav-icon nav-icon--chart" aria-hidden="true"></span>
+        <span>统计</span>
+      </button>
+      <button class="nav-item" type="button" data-page="settingsPage">
+        <span class="nav-icon nav-icon--user" aria-hidden="true"></span>
+        <span>我的</span>
+      </button>
+    </nav>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
